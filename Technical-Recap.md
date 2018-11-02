@@ -16,3 +16,11 @@ Solution: Change the <web-app> version in web.xml minor 4.0. Eg, 3.9.
 
 Solution: Missing @Transactional
 
+***
+
+### Problem: java.lang.ClassNotFoundException: org.apache.jsp.WEB_002dINF.view. 
+
+Solution 1: Check jsp VERY carefully. @_@
+
+Solution 2: If jsp contains @taglib, reinclude *jstl* jar.
+
