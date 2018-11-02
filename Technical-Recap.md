@@ -5,9 +5,14 @@ Solution 1: Remove any files sitting in WebContent that would be considered defa
 Solution 2: Rebuild project. @_@
 
 ***
+
 ### Problem: [http://java.sun.com/jsp/jstl/core] cannot be resolved in either web.xml or the jar files deployed with this application
 
-Solution 1: Change the <web-app> version in web.xml minor 4.0. Eg, 3.9. 
+Solution: Change the <web-app> version in web.xml minor 4.0. Eg, 3.9. 
 
+***
 
+### Problem: Could not obtain transaction-synchronized Session for current thread
+
+Solution: Missing @Transactional
 
