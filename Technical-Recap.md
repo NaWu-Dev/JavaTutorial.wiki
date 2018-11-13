@@ -24,3 +24,9 @@ Solution 1: Check jsp VERY carefully. @_@
 
 Solution 2: If jsp contains @taglib, reinclude *jstl* jar.
 
+***
+
+### Problem: Could not write JSON: Infinite recursion (StackOverflowError); nested exception is com.fasterxml.jackson.databind.JsonMappingException: Infinite recursion (StackOverflowError)
+
+Solution: Use two annotations to solve the infinite recursion problem without ignoring the getters/setters during serialization: @JsonManagedReference and @JsonBackReference.
+https://stackoverflow.com/questions/3325387/infinite-recursion-with-jackson-json-and-hibernate-jpa-issue
