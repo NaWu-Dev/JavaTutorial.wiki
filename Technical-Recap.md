@@ -30,3 +30,10 @@ Solution 2: If jsp contains @taglib, reinclude *jstl* jar.
 
 Solution: Use two annotations to solve the infinite recursion problem without ignoring the getters/setters during serialization: @JsonManagedReference and @JsonBackReference.
 https://stackoverflow.com/questions/3325387/infinite-recursion-with-jackson-json-and-hibernate-jpa-issue
+
+***
+
+### Problem: Map java.util.Date to DB column. 
+
+Solution: Map with @Temporal annotation. Eg, @Temporal(TemporalType.DATE)
+https://thoughts-on-java.org/hibernate-tips-map-java-util-date-database-column/
