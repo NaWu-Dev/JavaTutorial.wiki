@@ -37,3 +37,10 @@ https://stackoverflow.com/questions/3325387/infinite-recursion-with-jackson-json
 
 Solution: Map with @Temporal annotation. Eg, @Temporal(TemporalType.DATE)
 https://thoughts-on-java.org/hibernate-tips-map-java-util-date-database-column/
+
+***
+
+### Problem: Intellij throws error "Could not Autowire. No beans of...". 
+
+Solution: Add annotation @Repository in repository class. 
+
