@@ -42,5 +42,17 @@ https://thoughts-on-java.org/hibernate-tips-map-java-util-date-database-column/
 
 ### Problem: Intellij throws error "Could not Autowire. No beans of...". 
 
-Solution: Add annotation @Repository in repository class. 
+Solution: Add a @Bean method to your @SpringBootApplication class. For example, 
+> @SpringBootApplication
+> public class FlightcheckinApplication {
+
+>     public static void main(String[] args) {
+>         SpringApplication.run(FlightcheckinApplication.class, args);
+>     }
+
+>     @Bean
+>     public ReservationRestClientImpl reservationRestClient() {
+>         return new ReservationRestClientImpl(); 
+>     }
+> }
 
