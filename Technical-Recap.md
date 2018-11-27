@@ -71,14 +71,13 @@ Solution: Exclusion dependency jar into lib folder by modifying pom.xml. Eg,
 		   <manifest>
 		     <addClasspath>true</addClasspath>
 		     <classpathPrefix>lib/</classpathPrefix>
-             <!--此处修改为你的应用入口类全路径-->
-		     <mainClass>com.jetsen.edu.StatisticsApplication</mainClass>
+		     <!-- package -->
+		     <mainClass>com.nana.edu.Application</mainClass>
 	       </manifest>
 		 </archive>
 	   </configuration>
 	</plugin>
 	<plugin>
-      <!--这个插件就是把依赖的jar包复制出来放到编译后的target/lib目录，并且在打包时候排除内部依赖-->
 	  <groupId>org.apache.maven.plugins</groupId>
 	  <artifactId>maven-dependency-plugin</artifactId>
 	  <executions>
