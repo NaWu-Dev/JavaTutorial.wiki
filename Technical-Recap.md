@@ -61,41 +61,41 @@ Solution: Add a @Bean method to your @SpringBootApplication class. For example,
 ### Problem: Spring boot JAR is too big. 
 
 Solution: Exclusion dependency jar into lib folder by modifying pom.xml. Eg,
-_<build>_
-  _<plugins>_
-	_<plugin>_
-	   _<groupId>org.apache.maven.plugins</groupId>_
-	   _<artifactId>maven-jar-plugin</artifactId>_
-	   _<configuration>_
-		 _<archive>_
-		   _<manifest>_
-		     _<addClasspath>true</addClasspath>_
-		     _<classpathPrefix>lib/</classpathPrefix>_
-                     _<!-- package -->_
-		     _<mainClass>com.nana.test.application</mainClass>_
-	       _</manifest>_
-		 _</archive>_
-	   _</configuration>_
-	_</plugin>_
-	_<plugin>_
-         _<!-- This plugin will copy dependencies jar into target/lib folder -->_
-	  _<groupId>org.apache.maven.plugins</groupId>_
-	  _<artifactId>maven-dependency-plugin</artifactId>_
-	  _<executions>_
-	    _<execution>_
-		   _<id>copy-dependencies</id>_
-		   _<phase>prepare-package</phase>_
-		   _<goals>_
-			  _<goal>copy-dependencies</goal>_
-		   _</goals>_
-		   _<configuration>_
-			 _<outputDirectory>${project.build.directory}/lib</outputDirectory>_
-			 _<overWriteReleases>false</overWriteReleases>_
-			 _<overWriteSnapshots>false</overWriteSnapshots>_
-			 _<overWriteIfNewer>true</overWriteIfNewer>_
-		   _</configuration>_
-	    _</execution>_
-	  _</executions>_
-	_</plugin>_
-  _</plugins>_
-_</build>_
+<build>
+  <plugins>
+	<plugin>
+	   <groupId>org.apache.maven.plugins</groupId>
+	   <artifactId>maven-jar-plugin</artifactId>
+	   <configuration>
+		 <archive>
+		   <manifest>
+		     <addClasspath>true</addClasspath>
+		     <classpathPrefix>lib/</classpathPrefix>
+             <!--此处修改为你的应用入口类全路径-->
+		     <mainClass>com.jetsen.edu.StatisticsApplication</mainClass>
+	       </manifest>
+		 </archive>
+	   </configuration>
+	</plugin>
+	<plugin>
+      <!--这个插件就是把依赖的jar包复制出来放到编译后的target/lib目录，并且在打包时候排除内部依赖-->
+	  <groupId>org.apache.maven.plugins</groupId>
+	  <artifactId>maven-dependency-plugin</artifactId>
+	  <executions>
+	    <execution>
+		   <id>copy-dependencies</id>
+		   <phase>prepare-package</phase>
+		   <goals>
+			  <goal>copy-dependencies</goal>
+		   </goals>
+		   <configuration>
+			 <outputDirectory>${project.build.directory}/lib</outputDirectory>
+			 <overWriteReleases>false</overWriteReleases>
+			 <overWriteSnapshots>false</overWriteSnapshots>
+			 <overWriteIfNewer>true</overWriteIfNewer>
+		   </configuration>
+	    </execution>
+	  </executions>
+	</plugin>
+  </plugins>
+</build>
