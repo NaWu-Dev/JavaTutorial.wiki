@@ -72,7 +72,7 @@ Solution: Exclusion dependency jar into lib folder by modifying pom.xml. Eg,
 		     <addClasspath>true</addClasspath>
 		     <classpathPrefix>lib/</classpathPrefix>
 		     <!-- package -->
-		     <mainClass>com.nana.edu.Application</mainClass>
+		     <mainClass>com.nana.edu.Application.**MainClass**</mainClass>
 	       </manifest>
 		 </archive>
 	   </configuration>
