@@ -104,3 +104,12 @@ Solution: Exclusion dependency jar into lib folder by modifying pom.xml. Eg,
 ### Problem: Failed to convert from type [java.lang.String] to type [java.util.Date]
 
 Solution: Add @DateTimeFormat() in class. Reference: https://stackoverflow.com/questions/24698524/spring-mvc-with-jpa-databinding
+
+***
+
+### Swagger for Spring boot project
+
+http://appsdeveloperblog.com/add-swagger-to-spring-boot-project/
+https://www.baeldung.com/swagger-2-documentation-for-spring-rest-api
+https://hantsy.gitbooks.io/build-a-restful-app-with-spring-mvc-and-angularjs/content/swagger.html
+
